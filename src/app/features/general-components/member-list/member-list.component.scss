@@ -1,0 +1,50 @@
+@import "../../../../styles.scss";
+
+.memberlist {
+  @include flexBox(column, initial, flex-start, 16);
+  @include box('', '', '', 100%, none);
+  flex: 1;
+  overflow-y: auto;
+  padding-top: 20px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.members {
+  @include flexBox(column, initial, initial, 16);
+  @include box('', '', 200px, 100%, none);
+  padding: 8px 4px;
+  overflow-y: auto;
+  div {
+    @include flexBox(row, initial, center, 16);
+    cursor: pointer;
+    padding: 4px 24px;
+    div {
+      padding: 0;
+    }
+    &:hover {
+      @include box(30px, #eceefe, '', '', none);
+    }
+  }
+}
+
+.add-member {
+  @include flexBox(row, initial, center, 16);
+  @include box('', '', '', 100%, none);
+  cursor: pointer;
+  padding: 12px 24px;
+  &:hover {
+    @include box(30px, #eceefe, '', '', none);
+    color: #444df2;
+    .add-person-icon {
+      color: #444df2;
+    }
+  }
+
+  .add-person-icon {
+    @include box(50px, #eceefe, 40px, 40px, none);
+  }
+}

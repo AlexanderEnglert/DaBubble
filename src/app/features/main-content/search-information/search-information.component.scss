@@ -1,0 +1,108 @@
+@import '../../../../styles.scss';
+
+main {
+    @include posAbsoluteTBLR(absolute, 90%, '', 5%, '');
+    @include box(0 30px 30px 30px, white, 400px, 90%, none);
+    padding: 40px;
+    box-shadow: 4px 4px 7px 4px rgba(0, 0, 0, 0.2);
+    overflow-y: auto;
+    z-index: 80;
+}
+
+h1{
+    margin-bottom: 8px;
+}
+
+main::-webkit-scrollbar-track{
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+section{
+    @include flexBox(column, center, left, 30);
+}
+
+.userPhoto{
+    @include flexBox('', left, center, 8);
+    @include box(25px, white, '', '', none);
+    padding: 0px 24px;
+    min-width: 250px;
+    cursor: pointer;
+    margin-top: 8px;
+    img{
+        @include box(50%, '', 40px, 40px, none);
+    }
+    &:hover{
+        background-color: #ECEEFE;
+    }
+    span{
+        @include fontStyle(20px, black, 500);
+    }
+}
+
+.channelName{
+    @include flexBox("", left, center, 4);
+    @include box(25px, white, '', 220px, none);
+    padding: 8px 24px;
+    cursor: pointer;
+    &:hover{
+        background-color: #ECEEFE;
+    }
+}
+
+.messagesInChannels{
+    @include flexBox("", left, center, 4);
+    @include box(25px, white, '', fit-content, none);
+    padding: 8px 24px;
+    cursor: pointer;
+    &:hover{
+        background-color: #ECEEFE;
+    }
+}
+
+.everyChannelButton{
+    @include flexBox(column, center, left, 10);
+}
+
+.everyInfo{
+    @include flexBox(column, center, left, 4);
+    @include box('', white, '', '', none);
+    padding: 4px 16px;
+    &:hover{
+        background-color: #ECEEFE;
+    }
+}
+
+.headline{
+    @include flexBox('', left, top, '');
+    @include fontStyle(16px, black, 400);
+}
+
+.messageButton span{
+    display: block; 
+    text-align: left;
+}
+
+.messageButton{
+    @include flexBox(column, '', '', 4);
+    @include box(25px, white, '', fit-content, none);
+    padding: 8px 24px;
+    cursor: pointer;
+    &:hover{
+        background-color: #ECEEFE;
+    }
+}
+
+@media(max-width: 1000px){
+    main {
+        @include box(30px, '', '', 98%, none);
+        top: -8px;
+        left: 1%;
+    }
+}
+
+@media(max-width: 450px){
+    main{
+        padding: 40px 24px;
+    }
+}

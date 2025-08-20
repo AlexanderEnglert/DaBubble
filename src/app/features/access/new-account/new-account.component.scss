@@ -1,0 +1,377 @@
+@import "../../../../styles.scss";
+
+main {
+  @include flexBox(column, "", "", 30);
+  @include box(30px, white, fit-content, 550px, none);
+  @include posAbsoluteTBLR(absolute, 50%, '', 50%, '');
+  max-width: 650px;
+  transform: translate(-50%, -50%);
+  padding: 32px 40px;
+  form {
+    @include flexBox(column, "", "", '');
+  }
+}
+
+.avatarCollection {
+  @include flexBox(column, "", "", 20);
+  @include box(30px, white, auto, 550px, none);
+  @include posAbsoluteTBLR(absolute, 50%, '', 50%, '');
+  transform: translate(-50%, -50%);
+  padding: 20px 48px;
+}
+
+.bigImage {
+  @include flexBox("", center, "", "");
+  img {
+    @include box(50%, "", 160px, 160px, none);
+  }
+}
+
+.avatarChoice {
+  @include box("", "", 70px, "", none);
+  @include flexBox("", center, center, 8);
+}
+
+.avatarButtons {
+  @include box("", white, 70px, 70px, none);
+  @include flexBox("", center, center, "");
+  img {
+    @include box(50%, "", 64px, 64px, none);
+    cursor: pointer;
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.inputfield {
+  @include flexBox("", "", center, 20);
+  @include box(100px, #eceefe, 48px, 100%, none);
+  padding: 0 32px;
+  input {
+    @include box("", #eceefe, '', 100%, none);
+    outline: none;
+  }
+  &:focus-within {
+    border: 1px solid #797EF3;
+  }
+}
+
+.bigAvatarCollection {
+  @include flexBox(column, "", "", 25);
+}
+
+.textChoiceAvatar {
+  @include flexBox(column, "", "", 16);
+  @include box("", "", 170px, "", none);
+}
+
+.textAvatar {
+  @include flexBox("", center, "", "");
+  span {
+    @include box("", "", 40px, "", none);
+    @include fontStyle(32px, black, 700);
+  }
+}
+
+.choiceAvatarText {
+  @include fontStyle(20px, black, 400);
+}
+
+.errorTextContainer{
+  @include fontStyle(16px, rgb(237, 30, 121), 400);
+  margin-top: 1px
+}
+
+.errorPasswortContainer{
+  @include box('', white, '', 100%, none);
+  padding-left: 34px;
+}
+
+.checkboxText {
+  @include flexBox("", left, center, 8);
+  a {
+    @include fontStyle(18px, #797ef3, 400);
+    @include box('', white, '', "", none);
+    text-decoration: none;
+    cursor: pointer;
+  }
+}
+
+.buttonContainer {
+  @include flexBox("", right, center, "");
+  margin-top: 30px
+}
+
+.buttonAccount {
+  @include flexBox("", center, center, "");
+  @include fontStyle(18px, #ffffff, 700);
+  @include box(25px, #444df2, "", "", none);
+  cursor: pointer;
+  padding: 8px 20px;
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.buttonAccount.disabled,
+.buttonAccount[disabled] {
+  background-color: #686868;
+  cursor: not-allowed;
+  pointer-events: none;
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.inputfieldAndTextSecond{
+    height: 48px;
+    margin-top: 30px
+}
+
+.inputfieldAndTextFirst{
+    height: 48px;
+}
+
+.inputfieldAndTextThree{
+    height: 120px;
+    margin-top: 30px
+}
+
+.checkboxText {
+  @include flexBox("", left, center, "");
+  gap: 8px;
+  input[type="checkbox"] {
+    @include box(4px, "", 20px, 20px, 2px solid #797ef3);
+    appearance: none;
+    position: relative;
+    flex: 0 0 auto;
+    min-height: 20px;
+    min-width: 20px;
+    cursor: pointer;
+    &:checked {
+      @include box('', white, '', '', solid #797ef3);
+      &::after {
+        @include box(4px, "", 8px, 4px, solid #797ef3);
+        @include posAbsoluteTBLR(absolute, 2px, '', 5px, '');
+        content: "";
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+    }
+  }
+}
+
+header {
+  @include flexBox("", center, center, "");
+  position: relative;
+  text-align: center;
+  span {
+    @include fontStyle(40px, #444df2, 700);
+  }
+}
+
+section {
+  @include flexBox(column, space-between, "", "");
+  height: fit-content;
+  div {
+    @include flexBox("", center, "", "");
+    span {
+      @include fontStyle(18px, black, 400);
+      text-align: center;
+    }
+  }
+}
+
+.backButton {
+  @include flexBox("", center, center, "");
+  @include box(50%, white, 40px, 40px, none);
+  @include posAbsoluteTBLR(absolute, '', '', -8px, '');
+  cursor: pointer;
+  &:hover {
+    background-color: #eceefe;
+  }
+}
+
+.backButton:hover .leftArrow {
+  color: #444df2;
+}
+
+@media (max-width: 1300px) {
+  main {
+    @include flexBox(column, "", "", 15);
+    @include box(30px, white, auto, 550px, none);
+    padding: 24px 40px;
+  }
+
+  .bigImage {
+    img {
+      @include box(50%, "", 140px, 140px, none);
+    }
+  }
+
+  .buttonContainer {
+    margin-top: 8px
+  }
+
+  .bigAvatarCollection {
+    @include flexBox(column, "", "", 24);
+  }
+}
+
+@media (max-width: 700px) {
+  .inputfield{
+    height: 50px
+  }
+
+  .inputfieldAndTextSecond{
+    height: 50px;
+    margin-top: 32px
+  }
+
+  .inputfieldAndTextFirst{
+    height: 50px;
+  }
+
+  .inputfieldAndTextThree{
+    height: 120px;
+    margin-top: 32px
+  }
+}
+
+@media (max-width: 620px) {
+  main {
+    @include box(30px, white, auto, 90%, none);
+    padding: 16px;
+  }
+
+  .avatarCollection {
+    @include box(30px, white, auto, 90%, none);
+    padding: 16px;
+  }
+
+  header {
+    span {
+      @include fontStyle(32px, #444df2, 700);
+    }
+  }
+
+  .backButton {
+    left: -8px;
+  }
+
+  .checkboxText {
+    @include flexBox("", left, center, 16);
+  }
+
+  .errorTextContainer{
+    @include fontStyle(14px, rgb(237, 30, 121), 400);
+  }
+
+  .inputfield {
+    @include flexBox("", "", center, 20);
+    padding: 0 24px;
+  }
+  
+  .errorPasswortContainer{
+    padding-left: 24px;
+  }
+
+ 
+  .choiceAvatarText{
+    padding-left: 32px;
+  }
+}
+
+@media (max-width: 548px) {
+  .avatarChoice{
+    @include box('', white, 150px, '', '');
+    flex-wrap: wrap;   
+  }
+
+  .textChoiceAvatar{
+    @include box('', white, 230px, '', '');
+  }
+
+  section {
+    @include box('', white, fit-content, '', '');
+    @include flexBox(column, "", "", 10);
+    div {
+      span {
+        @include fontStyle(16px, black, 400);
+      }
+    }
+  }
+
+  .errorPasswortContainer{
+    padding-left: 8px;
+  }
+
+  .errorText {
+    margin-left: 8px;
+  }
+
+  .inputfield{
+    @include flexBox('', "", center, 15);
+    padding: 0 24px;
+  }
+}
+
+@media (max-width: 500px) {
+  .bigImage {
+    img {
+      @include box(50%, "", 100px, 100px, none);
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    @include box(30px, white, auto, 100%, none);
+    padding: 16px;
+  }
+
+  .avatarCollection {
+    @include box(30px, white, auto, 100%, none);
+    padding: 16px;
+  }
+
+  header {
+    span {
+      @include fontStyle(26px, #444df2, 700);
+    }
+  }
+}
+
+@media (max-width: 350px) {
+  header {
+    span {
+      @include fontStyle(22px, #444df2, 700);
+    }
+  }
+}
+
+@media (min-height: 900px) {
+  main {
+    padding: 32px 16px;
+  }
+
+  .inputfieldAndTextSecond{
+    height: 60px;
+    margin-top: 32px
+  }
+
+  .avatarCollection {
+    @include flexBox(column, "", "", 25);
+    @include box(30px, white, auto, 100%, none);
+    padding: 32px 16px;
+  }
+
+  .inputfieldAndTextFirst{
+    height: 60px;
+  }
+
+  .buttonContainer{
+    margin-top: 30px;
+  }
+}

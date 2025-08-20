@@ -1,0 +1,264 @@
+@import "../../../../styles.scss";
+
+.addMemberChannel {
+  @include flexBox("", left, center, 15);
+  color: #797ef3;
+}
+
+.addMemberHeader {
+  @include flexBox(column, left, space-between, 5);
+  width: 100%;
+  div {
+    @include flexBox("", space-between, center, "");
+    height: 40px;
+  }
+}
+
+.closeIconButton {
+  @include flexBox("", center, center, "");
+  @include box(50%, white, 40px, 40px, none);
+  cursor: pointer;
+  z-index: 1001;
+  &:hover {
+    background-color: #eceefe;
+  }
+}
+
+.closeIconButton:hover .closeIcon {
+  color: #444df2;
+}
+
+.devspaceElement {
+    @include fontStyle(18px, #444df2, 400);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.addNewMember {
+  @include flexBox("", right, center, "");
+  @include box('', '', 50px, 100%, none);
+}
+
+.addNewMemberButton {
+  @include flexBox("", center, center, "");
+  @include fontStyle(18px, white, 700);
+  @include box(25px, #686868, 50px, fit-content, none);
+  @include posAbsoluteTBLR(absolute, '', 16px, '', '');
+  z-index: 1001;
+  padding: 0 16px;
+  &:hover {
+    opacity: 0.8;
+  }
+  &.active {
+    background-color: #444df2;
+    cursor: pointer;
+  }
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+.popup {
+  @include box(16px, white, '', 100%, none);
+  z-index: 1001;
+  max-width: 410px;
+  margin-top: 20px;
+}
+
+.custom-radio {
+  @include flexBox("", left, center, 10);
+  position: relative;
+  width: 100%;
+  input[type="radio"] {
+    display: none;
+  }
+  .radio-mark {
+    @include flexBox("", center, center, "");
+    @include box(16px, white, 20px, 20px, none);
+    @include box(50%, '', 20px, 20px, 2px solid #adb0d9);
+    aspect-ratio: 1 / 1;
+    transition: 0.2s ease;
+    cursor: pointer;
+  }
+  input[type="radio"]:checked + .radio-mark {
+    border-color: #535af1;
+  }
+  .radio-mark::after {
+    @include box(50%, #535af1, 12px, 12px, '');
+    content: "";
+    opacity: 0;
+    transition: 0.2s ease;
+  }
+  input[type="radio"]:checked + .radio-mark::after {
+    opacity: 1;
+  }
+  .radio-label {
+    font-size: 16px;
+  }
+}
+
+.addEveryOrOneMember {
+  @include flexBox(column, center, left, 20);
+  @include box('', '', 70px, 100%, '');
+  margin-top: 20px;
+}
+
+.greyxLineContainer{
+  display: none;
+}
+
+.addInputField {
+  @include flexBox("", left, center, "");
+  @include box(30px, '', 60px, 100%, 1px solid #adb0d9);
+  padding: 15px 20px;
+  position: relative;
+  z-index: 1001; 
+  input {
+    @include fontStyle(18px, #686868, 400);
+    @include box('', '', 40px, 100%, none);
+    outline: none;
+  }
+}
+
+.addMemberSpan{
+  width: min-content;
+}
+
+.showMembers {
+  @include flexBox(column, '', '', 15);
+  @include box(0 30px 30px 30px, white, 200px, '', none);
+  @include posAbsoluteTBLR(absolute, 50px, '', '', '');
+  padding: 20px 8px;
+  box-shadow: 4px 4px 7px 4px rgba(0, 0, 0, 0.2);
+  z-index: 120;
+  overflow: auto;
+}
+
+.showMembers::-webkit-scrollbar-track {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.memberItem {
+  @include flexBox("", left, center, 15);
+  @include box(30px, white, '', 100%, none);
+  padding: 4px 16px;
+  cursor: pointer;
+  &:hover {
+    background-color: #eceefe;
+  }
+}
+
+.memberItem.selected {
+  background-color: #eceefe;
+}
+
+.inputNamePush {
+  @include flexBox("", '', center, 10);
+  
+}
+
+.containerDelete{
+  @include flexBox("", left, center, 15);
+  @include box(25px, #eceefe, 40px, fit-content, none);
+  padding: 0 20px;
+}
+
+.inputNameImgPush {
+  @include flexBox("", left, center, 15);
+  img {
+    @include box(50%, '', 32px, 32px, none);
+  }
+}
+
+.inputNamePushClose {
+  @include flexBox("", center, center, "");
+  @include box(50%, #eceefe, 32px, 32px, none);
+  &:hover {
+    background-color: white;
+  }
+}
+
+@media(max-width: 1000px){
+  .addMemberHeader {
+    margin-top: 25px;
+  }
+}
+
+@media(max-width: 700px){
+  .showMembers{
+    width: 65% !important;
+  }
+}
+
+@media(max-width: 600px){
+  .greyxLineContainer{
+    @include flexBox('', center, center, '');
+    @include box('', '', 6px, 100%, none);
+  }
+
+  .greyxLine{
+    @include box(23px, #d9d9d9, 6px, 60px, none);
+  }
+
+  .showMembers {
+    @include box(30px, '', 100px, 60% !important, none);
+    left: 0px;
+  }
+
+  .noName{
+    padding: 4px 16px;
+  }
+}
+
+@media(max-width: 500px){
+  .addNewMemberButton {
+    @include flexBox("", center, center, "");
+    @include fontStyle(16px, white, 700);
+    height: 40px;
+  }
+}
+
+@media(max-width: 450px){
+  .addEveryOrOneMember{
+    height: fit-content;
+  }
+
+  .addInputField {
+    height: 50px;
+  }
+
+  .addNewMember{
+    height: 70px;
+  }
+
+  .showMembers {
+    height: 75px;
+    padding: 8px 0px;
+  }
+
+  .noName{
+    padding: 16px;
+  }
+
+  .memberItem{
+    border-radius: 0px 30px 30px 0;
+    padding: 4px 8px
+  }
+
+  .addMemberSpan{
+    @include fontStyle(14px, black, 700);
+  }
+}
+
+@media (max-width: 400px) {
+  .inputNameImgPush {
+    span{
+      @include fontStyle(14px, '', 700);
+    }
+  }
+
+  .noName{
+    padding: 4px 16px;
+  }
+}

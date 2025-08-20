@@ -1,0 +1,320 @@
+@import "../../../../../styles.scss";
+
+button {
+  @include box(50px, '', '', '', none);
+  cursor: pointer;
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+}
+
+.buttonClass{
+  padding: 12px 25px;
+}
+
+section {
+  @include flexBox(row, initial, initial, 20);
+  position: relative;
+  width: 100%;
+  padding: 10px clamp(120px, calc(120px + 16 * (100vw - 1000px) / 920), 136px)
+    10px clamp(32px, calc(32px + 16 * (100vw - 1000px) / 920), 48px);
+  img {
+    @include box(50%, '', 70px, 70px, none);
+  }
+  &:hover {
+    background-color: #eceefe;
+    .message-text {
+      color: #000000;
+      background-color: #ffffff;
+    }
+  }
+}
+
+.row-reverse {
+  padding: 10px clamp(32px, calc(32px + 16 * (100vw - 1000px) / 920), 48px) 10px
+    clamp(120px, calc(120px + 16 * (100vw - 1000px) / 920), 136px);
+  flex-direction: row-reverse;
+  &:hover {
+    .message-text {
+      color: #ffffff;
+      background-color: #797ef3;
+    }
+  }
+}
+
+.thread {
+  padding: 10px 40px 10px 40px;
+}
+
+.edit-open {
+  background-color: #eceefe;
+}
+
+.edit-message {
+  @include flexBox(column, initial, initial, 16);
+  @include box(20px, #ffffff, '', '', 1px solid #adb0d9);
+  width: 100%;
+  padding: 20px;
+  > div {
+    width: 100%;
+    @include flexBox(row, space-between, center, 0);
+    > div {
+      @include flexBox(row, initial, initial, 32);
+    }
+  }
+}
+
+.icon-button {
+  @include box(50px, transparent, 40px, 40px, none);
+  @include flexBox(row, center, center, 0);
+  cursor: pointer;
+  font-weight: 400;
+}
+
+.blue-hover:hover {
+  background-color: #eceefe;
+}
+
+.textfield-icon {
+  color: #686868;
+  &:hover {
+    color: #535af1;
+  }
+}
+
+.message {
+  @include flexBox(column, initial, initial, 8);
+  .message-header {
+    @include flexBox(row, initial, center, 20);
+    h3 {
+      cursor: pointer;
+      &:hover {
+        color: #444df2;
+      }
+    }
+  }
+
+  .message-text {
+    @include box(0px 30px 30px 30px, #eceefe, '', fit-content, none);
+    padding: 15px;
+    word-break: break-word;
+    white-space: pre-wrap;
+    font-size: 18px;
+  }
+
+  .message-attachments {
+    @include flexBox(column, initial, flex-start, 8);
+  }
+}
+
+.user-message {
+  @include flexBox(column, initial, flex-end, 8);
+  > div {
+    &:first-child {
+      @include flexBox(row-reverse, flex-start, center, 20);
+    }
+  }
+
+  .message-text {
+    @include box(30px 0px 30px 30px, #797ef3, '', '', none);
+    color: #ffffff;
+  }
+
+  .message-attachments {
+    @include flexBox(column, initial, flex-end, 8);
+  }
+}
+
+.reaction-field {
+  @include flexBox(row, initial, center, 10);
+  flex-wrap: wrap;
+  > div {
+    @include box(20px, #ffffff, 34px, '', 1px solid #adb0d9);
+    cursor: pointer;
+    padding: 5px 10px;
+    &:hover {
+      border: 1px solid #444df2;
+      .reaction-details {
+        display: flex;
+      }
+    }
+  }
+}
+
+.single-reaction {
+  position: relative;
+}
+
+.reaction-details {
+  @include box(30px 30px 30px 0px, #444df2, '', 160px, none);
+  @include posAbsoluteTBLR(absolute, '', 33px, 32px, '');
+  padding: 16px 8px;
+  color: #ffffff;
+  @include flexBox(column, center, center, 5);
+  display: none;
+  > span {
+    @include flexBox(initial, center, center, 0);
+    @include box('', '', 30px, 30px, none);
+    font-size: 30px;
+  }
+  > div {
+    text-align: center;
+  }
+  > p {
+    font-size: 16px;
+  }
+}
+
+.thread-field {
+  cursor: pointer;
+  @include flexBox(row, initial, center, 12);
+}
+
+.message-actions {
+  @include box(25px 25px 0px 25px, #ffffff, '', '', 1px solid #adb0d9);
+  @include flexBox(row, initial, center, 5);
+  @include posAbsoluteTBLR(absolute, -18px, '', '', 46px);
+  padding: 4px 16px 4px 20px;
+  opacity: 0;
+  transform: translateX(-50px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  section:hover &,
+  &.always {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+  &.user-message-actions {
+    @include posAbsoluteTBLR('', '', '', 46px, initial);
+    transform: translateX(50px);
+    section:hover &,
+    &.always {
+      transform: translateX(0);
+    }
+  }
+  > span {
+    @include flexBox(initial, center, center, 0);
+    @include box('', '', 40px, 40px, '');
+    cursor: pointer;
+    font-size: 20px;
+  }
+  .action-btn {
+    @include box('', '', 40px, 40px, '');
+  }
+}
+
+emoji-mart {
+  @include posAbsoluteTBLR(absolute, '', 0px, '', 266px);
+  z-index: 95;
+}
+
+.active-user-emoji {
+  @include posAbsoluteTBLR('', '', '', 308px, initial);
+}
+
+.user-message-actions {
+  @include posAbsoluteTBLR('', '', '', 46px, initial);
+}
+
+.thread-emoji {
+  @include posAbsoluteTBLR('', '', '', 68px, initial);
+}
+
+.options-menu {
+  @include posAbsoluteTBLR(absolute, 25px, '', '', -240px);
+  @include flexBox(column, stretch, stretch, 0);  
+  @include box( 0 30px 30px 30px, #ffffff, '', '', '');
+  padding: 10px 20px;
+  box-shadow: 0px 6px 14px 0px rgba(0, 0, 0, 0.2);
+  z-index: 90;
+  > div {
+    @include box(100px, '', '', 220px, '');
+    cursor: pointer;
+    padding: 10px 20px;
+    font-weight: 600;
+    &:hover {
+      @include fontStyle('', #535AF1, 700);
+      background: #eceefe;
+    }
+  }
+}
+
+.d-none {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  section {
+    padding: 10px clamp(50px, calc(50px + 70 * (100vw - 450px) / 550), 120px)
+      10px clamp(16px, calc(16px + 16 * (100vw - 450px) / 550), 32px);
+      img {
+        width: clamp(50px, calc(50px + 20 * (100vw - 450px) / 550), 70px);
+        height: clamp(50px, calc(50px + 20 * (100vw - 450px) / 550), 70px);
+        border-radius: 50%;
+      }
+  }
+
+  .row-reverse {
+    padding: 10px clamp(16px, calc(16px + 16 * (100vw - 450px) / 550), 32px)
+      10px clamp(50px, calc(50px + 70 * (100vw - 450px) / 550), 120px);
+  }
+}
+
+@media (max-width: 700px) { 
+  emoji-mart {
+    right: 0px;
+  }
+
+  .active-user-emoji {
+    @include posAbsoluteTBLR('', '', '', initial, 8px);
+  }
+}
+
+@media (max-width: 600px) {
+  .options-menu {
+    @include posAbsoluteTBLR('', 48px, '', '', 0px);
+    @include box(30px 0px 30px 30px, #ffffff, '', '', '');
+  } 
+}
+
+@media (max-width: 500px) {
+  .edit-message {
+    @include box(20px, #ffffff, '', 100%, 1px solid #adb0d9);
+    @include flexBox(row, initial, initial, 16);
+    padding: 20px;
+    > div {
+      @include flexBox(column, space-between, center, 8);
+      width: 40%;
+      > div {
+        @include flexBox(column, initial, initial, 16);
+      }
+    }
+  }
+  
+  .buttonClass{
+    padding: 8px 16px;
+  }
+
+  textarea{
+    width: 60%;
+  }
+
+  .sectionChange{
+    padding: 8px;
+  } 
+}
+
+@media (max-width: 400px) {
+  .buttonClass{
+    padding: 6px 12px;
+  }
+
+  button{
+    font-size: 14px;
+  }
+
+  section.emoji-mart.emoji-mart-dark {
+    width: 315px !important;
+    max-width: 315px !important;
+  }
+}

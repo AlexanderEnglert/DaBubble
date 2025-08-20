@@ -1,0 +1,72 @@
+@import "../../../../../styles.scss";
+
+.backdrop {
+  @include posAbsoluteTBLR(fixed, 0, "", 0, "");
+  @include box("", transparent, 100vh, 100vw, none);
+  z-index: 1;
+}
+
+.search-bar-wrapper {
+  @include box(42px, '', 70px, '', none);
+  position: relative;
+  z-index: 1;
+  max-width: 990px;
+  z-index: 49;
+}
+
+app-search-information {
+  @include posAbsoluteTBLR(absolute, 65px, "", 0, "");
+  width: 100%;
+  z-index: 30;
+}
+
+:host {
+  height: 100%;
+}
+
+.searchButton {
+  @include posAbsoluteTBLR(absolute, 17.5px, "", '', 45px);
+  @include box('', white, '', '', none);
+  z-index: 80;
+  cursor: pointer;
+  > img {
+    @include box('', white, 35px, 35px, none);
+  }
+}
+
+input {
+  @include posAbsoluteTBLR(absolute, 0, "", 0, "");
+  @include box(42px, white, 100%, 100%, none);
+  font-size: 24px;
+  padding: 17.5px 45px;
+  z-index: 60;
+}
+
+input:focus {
+  outline: 2px solid #444df2;
+}
+
+@media (max-width: 1450px) {
+  .searchButton {
+    right: 24px;
+  }
+
+  input {
+    padding: 17.5px 24px;
+  }
+}
+
+@media (max-width: 1000px) {
+  input {
+    @include box('', '', 56px, '', 1px solid #adb0d9);
+  }
+
+  .searchButton {
+    top: 12px;
+    height: 35px;
+  }
+
+  main {
+    height: 60px;
+  }
+}

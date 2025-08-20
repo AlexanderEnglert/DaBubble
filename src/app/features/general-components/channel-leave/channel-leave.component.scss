@@ -1,0 +1,353 @@
+@import "../../../../styles.scss";
+main {
+  @include box('', rgba(0, 0, 0, 0.4), 100vh, 100%, none);
+  @include posAbsoluteTBLR(absolute, 0, '', 0, '');
+  z-index: 90;
+}
+
+section {
+  @include flexBox(column, "", "", 20);
+  @include box(0 30px 30px 30px, white, fit-content, 870px, none);
+  @include posAbsoluteTBLR(absolute, 50%, '', 50%, '');
+  transform: translate(-50%, -50%);
+  padding: 40px;
+}
+
+header {
+  @include flexBox("", space-between, center, "");
+  @include box('', '', 40px, 100%, none);
+  div {
+    @include flexBox("", left, center, 15);
+    @include box('', '', 100%, 220px, none);
+    img {
+      @include box('', '', 30px, 30px, none);
+    }
+  }
+}
+
+.scrollContainer{
+  @include flexBox(column, "", "", 20);
+}
+
+.memberListMobile{
+  display: none;
+}
+
+.channelHashtagName {
+  @include flexBox("", left, center, 10);
+  width: auto;
+  img {
+    @include box('', '', 24px, 24px, none);
+  }
+  span {
+    @include fontStyle(18px, black, 400);
+  }
+}
+
+.closeChannelLeave {
+  @include flexBox("", center, center, "");
+  @include box(50%, white, 40px, 40px, none);
+  cursor: pointer;
+  div {
+    @include flexBox("", center, center, "");
+    font-size: 24px;
+  }
+  &:hover {
+    background-color: #eceefe;
+  }
+}
+
+.closeChannelLeave:hover div {
+  color: #535af1;
+}
+
+.nameBox {
+  @include flexBox(column, space-between, "", 20);
+  @include box(20px, '', 110px, 100%, 1px solid #adb0d9);
+  padding: 20px;
+}
+
+.nameSaveBox {
+  @include flexBox(column, space-between, "", 15);
+  @include box('', '', 110px, 100%, none);
+}
+
+.boxEdit {
+  @include flexBox("", space-between, center, "");
+  height: 25px;
+}
+
+.saveBox {
+  @include flexBox("", space-between, center, "");
+  @include box('', '', 25px, 770px, none);
+  button {
+    @include fontStyle(18px, #535af1, 600);
+    @include box(50px, white, '', '', none);
+    padding: 4px 8px;
+    cursor: pointer;
+    &:hover {
+      background-color: #eceefe;
+    }
+  }
+}
+
+.channelHashtagName {
+  @include flexBox("", left, center, 10);
+  img {
+    @include box('', '', 24px, 24px, none);
+  }
+  span {
+    @include fontStyle(18px, black, 400);
+  }
+}
+
+.editChannelName {
+  @include flexBox("", center, center, 15);
+  @include box(40px, '', 60px, 100%, 1px solid #adb0d9);
+  padding: 0px 20px;
+  img {
+    @include box('', '', 24px, 24px, none);
+  }
+  input {
+    @include box('', '', 25px, 100%, none);
+    font-size: 18px;
+    outline: none;
+  }
+}
+
+.descriptionBox {
+  @include flexBox(column, space-between, "", 20);
+  @include box(20px, '', 280px, 100%, 1px solid #adb0d9);
+  padding: 20px;
+}
+
+.descriptionSaveBox {
+  @include flexBox(column, space-between, "", 25);
+  @include box('', '', 250px, 100%, none);
+}
+
+.descriptionSaveOutBox {
+  @include flexBox(column, space-between, "", 25);
+  @include box('', '', 280px, 100%, none);
+}
+
+.inputDescription {
+  @include flexBox("", "", center, "");
+  @include box(30px, '', 60px, 100%, 1px solid #adb0d9);
+  padding: 0 20px;
+  textarea {
+    @include box('', '', 25px, 750px, none);
+    outline: none;
+    resize: none;
+    font-family: "Nunito", sans-serif;
+  }
+}
+
+.errorText{
+  color: rgb(237, 30,121);
+}
+
+.editOverMobil{
+  @include flexBox("", "", "", "");
+}
+
+.editButton{
+  @include fontStyle(18px, #535af1, 600);
+  @include box(50px, white, '', '', none);
+  padding: 4px 8px;
+  cursor: pointer;
+  &:hover {
+    background-color: #eceefe;
+  }
+}
+
+.editOverTablet{
+  display: none;
+}
+
+.editOverTablet{
+  @include box('', '', 40px, 40px, none);
+}
+
+.descriptionBoxText {
+  height: 60px;
+  overflow-y: auto;
+}
+
+.descriptionText {
+  @include flexBox(column, space-between, "", 20);
+  height: 110px;
+}
+
+.creatorXLine {
+  @include flexBox(column, "", "", 20);
+}
+
+.creatorBox {
+  height: 80px;
+}
+
+.xLine {
+  @include box('', '', '', 100%, 1px solid #adb0d9);
+}
+
+.xLineSave {
+  @include box('', '', '', 740px, 1px solid #adb0d9);
+  margin: 0 auto;
+}
+
+.userCreator {
+  @include flexBox(column, space-between, "", "");
+  @include box('', '', 80px, 100%, '');
+  span {
+    @include fontStyle(24px, #535af1, 400);
+  }
+}
+
+.channelLeaveButton {
+  @include flexBox("", end, center, "");
+  @include box('', '', 50px, 100%, '');
+  button {
+    @include fontStyle(18px, white, 700);
+    @include box(25px, #444df2, 50px, 200px, none);
+    cursor: pointer;
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}
+
+@keyframes fadeInSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOutSlide {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.fade-in {
+  animation: fadeInSlide 200ms ease-out forwards;
+}
+
+.fade-out {
+  animation: fadeOutSlide 200ms ease-in forwards;
+}
+
+@media (max-width: 1000px) {
+  section {
+    width: 90%;
+  }
+  .saveBox {
+    width: 100%;
+  }
+  .xLineSave {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    @include flexBox(column, "", "", "");
+    height: 100vh;
+  }
+  .scrollContainer {
+    @include flexBox(column, initial, initial, 20);
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .saveBox{
+    height: 40px
+  }
+
+  .editOverTablet{
+    @include flexBox("", center, center, "");
+    @include box('', '', 40px, 40px, '');
+  }
+
+  .editOverMobil{
+   display: none;
+  }
+
+  .scrollContainer::-webkit-scrollbar-track {
+    margin-top: 40px;
+    margin-bottom: 40px;
+  }
+
+  section {
+    @include flexBox(column, initial, initial, 20);
+    @include box(0px, '', 100%, 100%, '');
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    padding: 40px 0;
+  }
+
+  header{
+    padding: 0 40px;
+  }
+ 
+  .scrollContainer{
+    padding: 0 40px;
+  }
+
+  .slide-up {
+    animation: slideUpFromBottom 0.8s ease-out forwards;
+  }
+
+  .slide-down {
+    animation: slideDownToBottom 0.8s ease-out forwards;
+  }
+
+  .memberAdd{
+    @include box('', rgba(0, 0, 0, 0.5), 100%, 100%, '');
+    @include posAbsoluteTBLR(absolute, 0, '', 0, '');
+    z-index: 90;
+  }
+
+  app-add-new-members {
+    @include flexBox(column, '', '',  '');
+    @include box(30px 30px 0 0, white, 340px, 100%, '');
+    @include posAbsoluteTBLR(absolute, auto, 0, '', auto);
+    z-index: 100;
+    padding: 20px
+  }
+
+  .memberListMobile {
+    @include flexBox("", left, center, "");
+    @include box(20px, '', '', 100%, 1px solid #adb0d9);
+    padding: 30px 20px;
+  }
+}
+
+@media (max-width: 450px) {
+  .scrollContainer {
+    padding: 0 8px;
+  }
+  header{
+    padding: 0 8px;
+  }
+  .memberListMobile{
+    @include flexBox("", center, center, "");
+    padding: 20px 0;
+  }
+  .mobileHeadlineMember{
+    padding: 0 20px;
+  }
+}

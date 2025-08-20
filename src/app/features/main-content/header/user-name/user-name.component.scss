@@ -1,0 +1,167 @@
+@import "../../../../../styles.scss";
+
+main {
+  @include flexBox("", right, center, 0);
+  height: 100%;
+  position: relative;
+}
+
+.avatar {
+  @include flexBox("", end, center, 20);
+  span {
+    @include fontStyle(32px, black, 700);
+    white-space: nowrap;
+  }
+  img {
+    @include box(50%, '', 70px, 70px, none);
+  }
+}
+
+.userStatus{
+  @include box('', '', 70px, 70px, none);
+  position: relative;
+  span {
+    @include posAbsoluteTBLR(absolute, '', 0, '', 0);
+    @include box(50%, '', 16px, 16px, 2px solid white);
+  }
+}
+
+.arrowDownHeight{
+  font-size: 30px;
+}
+
+.openLogOut {
+  @include flexBox("", right, center, "");
+  @include box(50%, #eceefe, 40px, 40px, none);
+  padding-inline: 0;
+  padding-block: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.arrowDown{
+  @include box('', '', 30px, 30px, none);
+  @include posAbsoluteTBLR(absolute, 55%, '', 70%, '');
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+}
+
+.openLogOut:hover .arrowDown{
+  color: #535af1;
+}
+
+section {
+  @include posAbsoluteTBLR(absolute, 0px, '', 0px, '');
+  @include box('', rgba(0, 0, 0, 0.5), 100vh, 100%, none);
+  z-index: 50;
+}
+
+.logOut {
+  @include flexBox(column, center, center, 15);
+  @include box(30px 0 30px 30px, white, 180px, 260px, none);
+  @include posAbsoluteTBLR(absolute, 104px, '', '', 24px);
+  padding: 30px;
+  z-index: 15;
+  button {
+    all: unset;
+    @include fontStyle(24px, black, 600);
+    @include flexBox("", center, center, 15);
+    @include box(100px, white, 50px, 220px, none);
+    cursor: pointer;
+    position: relative;
+    &:hover {
+      background-color: #eceefe;
+      color: #535af1;
+    }
+    span{
+      width: 80px;
+    }
+  }
+}
+
+.accountLogOut{
+  @include box('', '', 25px, 25px, none);
+  @include posAbsoluteTBLR(absolute, 50%, '', 32px, '');
+  transform: translateY(-50%);
+  transition: opacity 0.3s ease;
+}
+
+@media(max-width: 1200px){
+  .avatarNameText{
+    display: none;
+  }
+
+  .avatar{
+    width: 70px;
+  }
+
+  main{
+    width: 120px;
+  }
+}
+
+@media(max-width: 1000px){
+  .openLogOut{
+    display: none;
+  }
+
+  .userStatus img{
+    cursor: pointer;
+  }
+
+  .normalImage{
+    display: none
+  }
+
+  .normalImagePoint{
+    display: none
+  }
+
+  .logOut {
+    @include flexBox("", center, start, "");
+    @include box('', '', 180px, 380px, none);
+    @include posAbsoluteTBLR('', auto, 0px, '', auto);
+    margin-left: 32px;
+    padding: 0;
+  }
+
+  .popUpXLine{
+    @include box(25px, #d9d9d9, 8px, 60px, none);
+    margin: 0 auto;
+    margin-top: 25px;
+  }
+
+  .popUpStyle{
+    @include box(30px 30px 0px 0px, white, 220px, 100%, none);
+    @include posAbsoluteTBLR(absolute, '', 0px, '', '');
+    animation: slideUpFromBottom 0.8s ease-out forwards;
+  }
+
+  .slide-down {
+    animation: slideDownToBottom 0.8s ease-out forwards;
+  } 
+}
+
+@media(max-width: 600px){
+  .logOut {
+    button {
+      width: 180px;
+    }
+  }
+
+  main{
+    width: 70px;
+  }
+}
+
+@media(max-width: 450px){
+  main{
+    width: 60px;
+  }
+  
+  .avatar img,
+  .userStatus
+  {
+    @include box('', '', 60px, 60px, none);
+  }
+}

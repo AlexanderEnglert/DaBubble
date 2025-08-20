@@ -1,0 +1,124 @@
+
+@if (showAvatar) {
+    <div class="avatarCollection">
+        <header>
+            <button (click)="avatarBack()" class="backButton">
+                <div class="material-symbols leftArrow">arrow_back</div>
+            </button>
+            <span>Wähle deinen Avatar</span>
+        </header>
+        <div class="bigAvatarCollection">
+            <div class="bigImage">
+                <img [src]="userImage || 'assets/img/profile.png'">
+            </div>
+            <div class="textChoiceAvatar">
+                <div class="textAvatar">
+                    <span>{{ inputName }}</span>
+                </div>
+                <span class="choiceAvatarText">Aus der Liste wählen</span>
+                <div class="avatarsMain">
+                    <div class="avatarChoice">
+                        @for (item of items; track $index) {
+                            <button (click)="selectAvatar(item)" class="avatarButtons">
+                                <img [src]="'assets/img/avatar-' + item + '.png'">
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="buttonContainer">
+            <button (click)="authentification()" class="buttonAccount" [ngClass]="{disabled: !userImage}">Weiter</button>
+        </div>
+    </div>
+    <app-slide-in-card
+        [slideInSpan]="slideInText"
+        [class.animate]="isSliding"
+        (animationend)="onAnimationEnd($event)">
+    </app-slide-in-card>
+}
+@else {
+    <main>
+        <section>
+            <header>
+                <button (click)="toAccess()" class="backButton">
+                    <div class="material-symbols leftArrow">arrow_back</div>
+                </button>
+                <span>Konto erstellen</span>
+            </header>
+            <div>
+              <span>Mit deinem Namen und deiner E-Mail-Adresse hast du dein neues DABubble-Konto.</span>
+            </div>
+        </section>
+        <form #form="ngForm" novalidate>
+            <div class="inputfieldAndTextFirst">
+                <div class="inputfield">
+                    <div class="material-symbols">person</div>
+                    <input name="name" type="text" [(ngModel)]="inputName" minlength="3" #fullNameCtrl="ngModel" required placeholder="Name und Nachname"/>
+                </div>
+                @if (fullNameCtrl.touched && fullNameCtrl.errors?.['required']) {
+                    <div class="errorPasswortContainer">
+                        <span  class="errorTextContainer">*Bitte geben Sie einen Namen ein.</span>
+                    </div>
+                }
+                @if (fullNameCtrl.dirty && fullNameCtrl.errors?.['minlength']) {
+                    <div class="errorPasswortContainer">
+                        <span  class="errorTextContainer">*Benutzername mit mind. 3 Zeichen.</span>
+                    </div>
+                }
+            </div>
+            <div class="inputfieldAndTextSecond">
+                <div class="inputfield">
+                    <div class="material-symbols">mail</div>
+                    <input type="email" name="email" required email [(ngModel)]="inputEmail" #fullEmailCtrl="ngModel" placeholder="beispielname@gmail.com"/>
+                </div>
+                @if(fullEmailCtrl.touched && fullEmailCtrl.errors?.['required']){
+                    <div class="errorPasswortContainer">
+                        <span class="errorTextContainer">*Bitte geben Sie eine E-Mail-Adresse ein.</span>
+                    </div>
+                }
+                @if (fullEmailCtrl.dirty && fullEmailCtrl.errors?.['email']) {
+                    <div class="errorPasswortContainer">
+                        <span class="errorTextContainer">*E-Mail-Adresse ist ungültig.</span>
+                    </div>
+                }
+                @if (inputEmailExist) {
+                    <div class="errorPasswortContainer">
+                        <span  class="errorTextContainer">*E-Mail-Adresse existiert bereits.</span>
+                    </div>
+                }
+            </div>
+            <div class="inputfieldAndTextThree">
+                <div class="inputfield">
+                    <div class="material-symbols">lock</div>
+                    <input name="password" type="password" [(ngModel)]="inputPassword" #passwordCtrl="ngModel" required pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*]).+$"  minlength="8" maxlength="15" placeholder="Passwort">
+                </div>
+                @if(passwordCtrl.touched && passwordCtrl.errors?.['required']){
+                    <div class="errorPasswortContainer">
+                        <span class="errorTextContainer">*Passwort ist erforderlich.</span>
+                    </div>
+                }
+                @if (passwordCtrl.dirty && passwordCtrl.errors?.['minlength'] && !passwordCtrl.errors?.['required']) {
+                    <div class="errorPasswortContainer">
+                        <span class="errorTextContainer">*Passwort muss mindestens 8 Zeichen lang sein.</span>
+                    </div>
+                }
+                @if (passwordCtrl.dirty && !passwordCtrl.errors?.['minlength'] && passwordCtrl.errors?.['pattern'] && !passwordCtrl.errors?.['required']) {
+                    <div class="errorPasswortContainer">
+                        <span class="errorTextContainer">*Mindestens einen Großbuchstaben, einen Kleinbuchstaben, eine Zahl und ein Sonderzeichen.</span>
+                    </div>
+                }
+            </div>
+            <div class="checkboxAndText">
+                <div class="checkboxText">
+                    <input #inputCheckbox type="checkbox"  name="agreeToPrivacy" [(ngModel)]="agreeToPrivacy" required>
+                    <span>Ich stimme der <a href="">Datenschutzerklärung</a> zu.</span>
+                </div>       
+            </div>
+            <div class="buttonContainer">
+                <button class="buttonAccount" (click)="goPicture()" [ngClass]="{ disabled: form.invalid }">Weiter</button>
+            </div>
+        </form>
+    </main>
+}
+

@@ -1,0 +1,57 @@
+@import "../../../../../styles.scss";
+
+section {
+  @include flexBox(column, initial, initial, 20);
+  @include posAbsoluteTBLR(absolute, 192px, '', '', 104px);
+  @include box(30px 0px 30px 30px, #ffffff, 416px, 416px, none);
+  padding: 40px;
+}
+
+.overlay{
+  @include posAbsoluteTBLR(absolute, 0, '', 0, '');
+  @include box('', rgba(0, 0, 0, 0.5), 100vh, 100vw, none);
+  z-index: 99;
+}
+
+.hidden {
+  display: none !important;
+}
+
+app-add-new-members{
+  @include flexBox(column, initial, initial, '');
+  @include posAbsoluteTBLR(absolute, 192px, '', '', 20px);
+  @include box(30px 0px 30px 30px, #ffffff, 290px, 500px, none);
+  padding:  24px 40px;
+}
+
+.closeChannelMember{
+  @include flexBox('', center, center, '');
+  @include box(50%, white, 40px, 40px, none);
+  &:hover{
+    background-color: #eceefe;
+  }
+}
+
+.closeChannelMember:hover .closeButton{
+  color: #535AF1;
+}
+
+.memberlist-header {
+  width: 100%;
+  @include flexBox(row, space-between, center, 0);
+}
+
+@media (max-width: 600px) {
+  section {
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+
+@media (max-width: 450px) {
+  section{
+    @include box(0px, '', '', 100%, none);
+    padding: 40px 20px;
+  }
+}
+

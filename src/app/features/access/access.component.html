@@ -1,0 +1,78 @@
+
+@if (showStart) {
+  <div id="startScreen" class="startScreen" [class.animate]="startAnimated">
+    <div class="overlayBg" *ngIf="showStartScreen"></div>
+    <div class="intro-content">
+      <img src="logo-small.png" alt="Logo" class="intro-logo"/><span class="intro-text" [class.black-text]="spanBlack" (animationend)="onTypingDone($event)">DABubble</span>
+    </div>
+  </div>
+}
+<main [class.fade-in]="mainFadeIn">
+  @if (showMain) {
+    <div class="logoFix">
+      <img src="logo-small.png" alt="Logo" class="final-logo"/>
+      <span class="final-text">DABubble</span>
+    </div>
+  }
+  @if (showLinks) {
+    @if (showPrivacy) {
+      <app-privacy
+        (privacy)="showPrivacy = false"
+        (links)="showLinks = false"> 
+      </app-privacy>
+    }
+    @if (showImprint) {
+      <app-imprint
+        (imprint)="showImprint = false"
+        (links)="showLinks = false"> 
+      </app-imprint>
+    }
+  }
+  @else{
+    @if (showPassword) {
+      <app-password-forget
+      (forgotPassword)="showPassword = false">
+      </app-password-forget>
+    }
+    @else if (showResetPassword) {
+      <app-reset-password
+        [oobCode]="resetOobCode"
+        (backToLogin)="onBackToLogin()">
+      </app-reset-password>
+    }
+    @else {
+      @if (shownewAccount) {
+        <app-new-account
+        (goBack)="shownewAccount = false"
+        >
+        </app-new-account>
+      }
+      @else {
+        <app-login
+          (forgotPassword)="showPassword = true">
+        </app-login>
+        <div class="createAccount">
+          <span>Neu bei DABubble?</span>
+          <button (click)="newAccount()" class="newAccounts">Konto erstellen</button>
+        </div>
+      }
+    }
+   <div class="impressData">
+    <a (click)="showImprint = true && showLinks = true">Impressum</a>
+    <a (click)="showPrivacy = true && showLinks = true">Datenschutz</a>
+   </div>
+  }
+   
+  
+</main>
+
+
+<app-slide-in-card
+  [slideInSpan]="slideInText"
+  [class.animate]="isSliding"
+  [ngClass]="{ 'visible-z': isSliding }"
+  (animationend)="onAnimationEnd($event)">
+</app-slide-in-card>
+
+
+

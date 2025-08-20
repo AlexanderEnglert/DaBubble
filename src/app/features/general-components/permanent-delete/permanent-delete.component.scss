@@ -1,0 +1,49 @@
+@import "../../../../styles.scss";
+
+.overlay {
+  @include flexBox('', center, center, '');
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+}
+
+.modal {
+  @include box(30px, #ffffff, '', min(90%, 480px), none);
+  padding: 45px 40px;
+  text-align: center;
+  h2 {
+    margin-bottom: 32px;
+    font-size: 22px;
+  }
+  .button-row {
+    @include flexBox('', center, '', 24);
+    .btn {
+      @include box(30px, '', '', '', none);
+      cursor: pointer;
+      min-width: 100px;
+      padding: 10px 0;
+      font-family: "Nunito", sans-serif;
+      font-weight: 600;
+      &:hover {
+        font-weight: 700;
+        transition: all 0.1s ease-in-out;
+      }
+    }
+    .cancel {
+      @include box('', #ffffff, '', '', 1px solid #686868);
+      color: #686868;
+      &:hover {
+        @include box('', #eceefe, '', '', 1px solid #797ef3);
+        color: #444df2;
+      }
+    }
+    .confirm {
+      background: #ed1d79;
+      color: #ffffff;
+      &:hover {
+        background: #d71a6b;
+      }
+    }
+  }
+}

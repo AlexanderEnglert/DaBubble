@@ -1,0 +1,286 @@
+@import "../../../styles.scss";
+
+main {
+  @include flexBox("", space-between, "", "");
+  margin: 75px;
+  max-width: 1920px;
+}
+
+app-slide-in-card {
+  @include posAbsoluteTBLR(absolute, 50%, '', 50%, '');
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  opacity: 0;
+  &.visible-z {
+    z-index: 1010;
+    opacity: 1;
+  }
+}
+
+
+.createAccount {
+  @include flexBox(column, "", "", 10);
+  span{
+    @include box('', '', '', fit-content, none);
+  }
+}
+
+.newAccounts {
+  @include flexBox("", center, center, "");
+  @include fontStyle(18px, #797ef3, 400);
+  @include box(25px, #eceefe, 40px, 150px, none);
+  cursor: pointer;
+  transform: scale(1);
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  &:hover {
+    @include fontStyle(18px, #797ef3, 700);
+    transform: scale(1.01);
+    box-shadow: 0 0 12px 2px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.impressData {
+  @include box("", #eceefe, 40px, fit-content, none);
+  @include flexBox("", center, center, 48);
+  @include posAbsoluteTBLR(absolute, '', 16px, 50%, '');
+  transform: translateX(-50%);
+  a {
+    @include fontStyle(18px, #797ef3, 400);
+    @include flexBox("", center, center, "");
+    @include box(25px, #eceefe, 40px, 120px, none);
+    padding: 0 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transform: scale(1);
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+    &:hover {
+      @include fontStyle(18px, #797ef3, 700);
+      transform: scale(1.01);
+      box-shadow: 0 0 12px 2px rgba(0, 0, 0, 0.2);
+    }
+  }
+}
+
+app-privacy,
+app-imprint {
+  @include box(25px, white, fit-content, 100%, none);
+  @include posAbsoluteTBLR(absolute, 50%, '', 50%, '');
+  max-width: 650px;
+  transform: translate(-50%, -50%);
+  padding: 24px;
+}
+
+.startScreen {
+  @include posAbsoluteTBLR(fixed, 0px, '', 0px, '');
+  inset: 0;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.overlayBg {
+  @include box('', rgb(121, 126, 243), 100vh, 100vw, none);
+  transition: background-color 1.8s ease-in-out;
+}
+
+.intro-content {
+  @include flexBox("", "", center, 24);
+  @include posAbsoluteTBLR(fixed, 0, '', 0, '');
+  transform-origin: top left;
+  transform: translate(50vw, 50vh) translate(-50%, -50%) scale(1);
+  transition: transform 1s ease-in-out;
+  font-size: 0;
+}
+
+.intro-logo {
+  @include box('', '', auto, 184px, none);
+  margin: 0px -10px -18px 0px;
+  transition: width 0.6s ease-in-out;
+}
+
+.intro-text {
+  @include fontStyle(80px, white, 700);
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0ch;
+  transform: translateY(12px) scale(1);
+  animation: typing 0.6s steps(8) 0.2s forwards;
+}
+
+@keyframes typing {
+  from {
+    width: 0ch;
+  }
+  to {
+    width: 8ch;
+  }
+}
+
+.startScreen.animate .overlayBg {
+  background-color: transparent;
+}
+
+.startScreen.animate .intro-content {
+  @include flexBox("", "", center, "");
+  @include box("", "", 72px, fit-content, none);
+  transform: translate(75px, 75px);
+}
+
+.intro-logo,
+.intro-text {
+  transform-origin: left top;
+  transition: transform 1s ease-in-out;
+}
+
+.startScreen.animate .intro-logo {
+  transform: scale(0.3804) translateY(125px);
+}
+
+.startScreen.animate .intro-text {
+  transform: translateX(-114px) scale(0.3) translateY(130px);
+}
+
+.black-text {
+  color: black !important;
+}
+
+.mainContent {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.mainContent.fade-in {
+  opacity: 1;
+}
+
+.final-logo {
+  @include box('', '', 72px, 72px, none);
+  vertical-align: middle;
+  margin-right: 12px;
+}
+
+.final-text {
+  @include fontStyle(24px, black, 700);
+  vertical-align: middle;
+}
+
+.logoFix {
+  position: relative;
+  z-index: 100;
+}
+
+@media (min-width: 1920px){
+  .startScreen.animate .intro-content {
+    transform: translateX(calc((100vw - min(100vw, 1920px)) / 2)) translateY(75px);
+  }
+  main {
+    margin: 75px auto;
+  }
+}
+
+@media (max-width: 1150px) {
+  .impressData {
+    bottom: 12px;
+  }
+
+  .createAccount {
+    @include flexBox(row, "", center, 10);
+    @include box("", "", "", max-content, none);
+    @include posAbsoluteTBLR(absolute, '', 58px, 50%, '');
+    transform: translateX(-50%);
+  }
+
+  .intro-logo {
+    width: 144px;
+    margin: 0px 0px 0px 0px;
+  }
+
+  .intro-text {
+    @include fontStyle(48px, white, 700);
+    transform: translateX(12px) translateY(0px) scale(1);
+  }
+
+  .startScreen.animate .intro-content {
+    transform: translate(50vw, 9.4px) translate(-50%, 0)
+  }
+
+  .intro-content {
+    @include flexBox("", "", center, 0);
+    font-size: 0;
+  }
+
+  .intro-logo {
+    transition: 
+    width     1s ease-in-out, 
+    transform 1s ease-in-out;
+  }
+
+  .startScreen.animate .intro-logo {
+    width: calc(144px * 0.50);
+    transform: translate(-6px, 14px);
+  }
+
+  .startScreen.animate .intro-text {
+    font-size: 24px;
+    width: 8ch;
+    transform: translateX(6px) translateY(15px);
+    transition: 
+      font-size 1s ease-in-out,
+      width    1s ease-in-out,
+      transform 1s ease-in-out;
+  }
+
+  main {
+    @include flexBox("", center, "", "");
+    margin: 24px 0;
+  }
+}
+
+@media (max-width: 400px){
+  .intro-text {
+    @include fontStyle(36px, white, 700);
+  }
+
+  .intro-logo {
+    width: 114px;
+  }
+
+  app-privacy,
+  app-imprint {
+    padding: 24px 8px;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 800px) {
+  main {
+    margin: 16px 0;
+  }
+  
+  .startScreen.animate .intro-content {
+    transform: translate(50vw, 0px) translate(-50%, 0);
+  }
+
+  .impressData {
+    bottom: 16px;
+  }
+
+  .createAccount{
+    bottom: 60px;
+  }
+}
+
+@media (min-width: 1151px) {
+  .impressData {
+    bottom: 24px;
+  }
+}
+
+@media (min-height: 801px){
+  .impressData {
+    bottom: 40px;
+  }
+
+  .createAccount{
+    bottom: 100px;
+  }
+}

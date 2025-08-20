@@ -1,1 +1,240 @@
-/* You can add global styles to this file, and also import other style files */
+
+@import "@fontsource/nunito/400.css";
+@import "@fontsource/nunito/600.css";
+@import "@fontsource/nunito/700.css";
+@import "@fontsource/figtree/400.css";
+@import "@fontsource/figtree/500.css";
+@import "@fontsource/material-symbols-rounded/400.css";
+@import "@fontsource/material-symbols-rounded/700.css";
+
+@mixin fontStyle($size, $fontColor, $fontWeight) {
+  font-size: $size;
+  color: $fontColor;
+  font-weight: $fontWeight;
+}
+
+@mixin flexBox($direction, $justify, $align, $gap) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap + px;
+}
+
+@mixin box($radius, $backColor, $height, $width, $border){
+  border-radius: $radius;
+  background-color: $backColor;
+  height: $height;
+  width: $width;
+  border: $border;
+}
+
+@mixin posAbsoluteTBLR($pos, $top, $bottom, $left, $right){
+  position: $pos;
+  top: $top;
+  bottom: $bottom;
+  left: $left;
+  right: $right;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  font-size: clamp(17px, calc(17px + 1 * (100vw - 450px) / 550), 18px);
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  font-family: "Nunito", sans-serif;
+  background-color: rgb(236, 238, 254);
+}
+
+h1 {
+  @include fontStyle('', #000000, 700);
+  font-size: clamp(20px, calc(20px + 4 * (100vw - 450px) / 550), 24px); 
+}
+
+h2 {
+  @include fontStyle(20px, #000000, 700);
+}
+
+h3 {
+  @include fontStyle(18px, '', 700);
+}
+
+h4 {
+  @include fontStyle(18px, #444DF2, 400);
+}
+
+h5 {
+  @include fontStyle(14px, #686868, 400);
+}
+
+textarea {
+  all: unset;
+  word-break: break-word;
+  z-index: 2;
+}
+
+.overlayAddNewMember{
+  @include box('', transparent, 100vh, 100vw, none);
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.slide-wrapper {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.overlayAddNewMemberAlternative{
+  @include box('', transparent, 100vh, 100vw, none);
+  @include posAbsoluteTBLR(fixed, 50%, '', 50%, '');
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+}
+
+.user-img-status {
+  @include box(50%, '', 50px, 50px, none);
+  position: relative;
+  img {
+    @include box(50%, '', 100%, 100%, none);
+  }
+  span {
+    @include box(50%, '', 14px, 14px, 2px solid #ffffff);
+    @include posAbsoluteTBLR(absolute, '', 0, '', 0);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @include box(8px, white, '', '', none);
+}
+
+::-webkit-scrollbar-thumb {
+  @include box(8px, rgb(63, 169, 245), '', '', none);
+}
+
+.offline {
+  background-color: #686868;
+}
+
+.online {
+  background-color: #92c83e;
+}
+
+.font-figtree {
+  font-family: "Figtree";
+}
+
+.font-nuninto {
+  font-family: "Nunito";
+}
+
+.material-symbols {
+  @include box(50%, '', 24px, 24px, '');
+  @include flexBox(row, center, center, 0);
+  @include fontStyle(24px, '', 400);
+  cursor: pointer;
+  font-family: "Material Symbols Rounded";  
+}
+
+button {
+  font-family: "Nunito", sans-serif;
+}
+
+.primary-btn {
+  @include box('', #444DF2, '', '', 1px solid #444df2);
+  color: #ffffff;
+  &:hover {
+    @include box('', #797ef3, '', '', 1px solid #797ef3);
+  }
+  &:active {
+    @include box('', #444DF2, '', '', 1px solid #444df2);
+  }
+  &:disabled {
+    @include box('', #686868, '', '', 1px solid #686868);
+    cursor: not-allowed;
+  }
+}
+
+.secondary-btn {
+  @include box('', #ffffff, '', '', 1px solid #797ef3);
+  color: #444df2;
+  &:hover {
+    @include box('', #535af1, '', '', 1px solid #535af1);
+    color: #ffffff;
+  }
+  &:active {
+    @include box('', #444DF2, '', '', 1px solid #444df2);
+  }
+  &:disabled {
+    @include box('', #686868, '', '', 1px solid #686868);
+    cursor: not-allowed;
+  }
+}
+
+@keyframes slideUpFromBottom {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDownToBottom {
+  0% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slideIn {
+  0% {
+    transform: translateX(100vw) translateY(-50%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(-50%) translateY(-50%);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  0% {
+    transform: translateX(-50%) translateY(-50%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100vw) translateY(-50%);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  body {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 400px) {
+  section.emoji-mart.emoji-mart-dark {
+    width: 310px !important;
+    max-width: 310px !important;
+  }
+}

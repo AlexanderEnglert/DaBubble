@@ -1,0 +1,216 @@
+@import "../../../../../../styles.scss";
+
+main {
+  @include posAbsoluteTBLR(absolute, 0, '', 0, '');
+  @include box('', rgba(0, 0, 0, 0.4), 100vh, 100%, none);
+  z-index: 100;
+}
+
+.sectionMain {
+  @include flexBox(column, top, left, 20);
+  @include posAbsoluteTBLR(absolute, 50%, '', 50%, '');
+  @include box(30px, white, 540px, 870px, none);
+  transform: translate(-50%, -50%);
+  padding: 40px;
+  animation: slideInFromLeft 0.8s ease-out forwards;
+}
+
+@keyframes slideInFromLeft {
+    0% {
+      transform: translate(-100%, -50%);
+      opacity: 0;
+    }
+    100% {
+      transform: translate(-50%, -50%);
+      opacity: 1;
+    }
+}
+
+.slide-in-left {
+  animation: slideInFromLeft 0.5s ease-in-out forwards;
+}
+
+app-add-new-members {
+  @include flexBox(column, top, left, '');
+  @include box(30px, white, '', 710px, none);
+  padding: 40px;
+}
+
+.popup-wrapper {
+  @include posAbsoluteTBLR(absolute, 50%, '', 50%, '');
+  transform: translate(-50%, -50%);
+  transition: transform 0.8s ease, opacity 0.5s ease;
+  z-index: 9999;
+}
+
+.slide-out-left {
+  transform: translate(-150%, -50%);
+  opacity: 0;
+}
+
+header {
+  @include flexBox(column, "", "", 20);
+}
+
+.headlineClose {
+  @include flexBox("", space-between, center, "");
+  @include box('', '', 40px, 800px, none);
+  span {
+    @include fontStyle(24px, black, 700);
+  }
+}
+
+.closeButton {
+  @include flexBox("", center, center, "");
+  @include box(50%, white, 40px, 40px, none);
+  cursor: pointer;
+  &:hover {
+    background-color: #eceefe;
+  }
+}
+
+.closeButton:hover img {
+  background-color: #eceefe;
+}
+
+.closeButton:hover div {
+  color: #535af1;
+}
+
+.addChannelText {
+  @include fontStyle(18px, black, 400);
+  @include box('', '', 50px, 800px, none);
+}
+
+.channelFields {
+  @include flexBox(column, space-between, "", 10);
+  @include box('', '', fit-content, 800px, none);
+}
+
+.errorText{
+  color: rgb(237, 30, 121)
+}
+
+.addChannelButton.disabled,
+.addChannelButton[disabled] {
+  background-color: #686868;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.channelField {
+  @include fontStyle(18px, black, 700);
+}
+
+.channelFieldOptional {
+  @include fontStyle(18px, #686868, 400);
+  margin-left: 4px;
+}
+
+.inputSpan {
+  @include flexBox("", "", center, 15);
+  @include box(40px, '', 60px, 800px, 1px solid #adb0d9);
+  padding: 18px 20px;
+  input {
+    @include box('', '', 25px, 800px, none);
+    outline: none;
+  }
+  &:focus-within {
+    border: 1px solid blue;
+  }
+}
+
+input::placeholder {
+  @include fontStyle(18px, #686868, 400);
+}
+
+.channelTextArea {
+  @include box(40px, '', 60px, 800px, 1px solid #adb0d9);
+  padding: 18px 20px;
+  textarea {
+    @include box('', '', 25px, 100%, none);
+    outline: none;
+    resize: none;
+  }
+  &:focus-within {
+    border: 1px solid blue;
+  }
+}
+
+textarea::placeholder {
+  @include fontStyle(18px, #686868, 400);
+}
+
+.addChannel {
+  @include flexBox("", right, center, "");
+  @include box('', '', 50px, 800px, none);
+}
+
+.addChannelButton {
+  @include fontStyle(18px, white, 700);
+  @include box(25px, #444df2, 50px, 130px, none);
+  cursor: pointer;
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 1000px) {
+  .sectionMain {
+    width: 90%;
+  }
+
+  .addChannelText {
+    @include box('', '', fit-content, 100%, none);
+  }
+
+  .addChannel,
+  .channelTextArea,
+  .inputSpan,
+  .channelFields,
+  .headlineClose {
+    width: 100%;
+  }
+  .popup-wrapper {
+    @include flexBox('', center, center, '');
+    width: 100%;
+  }
+  app-add-new-members {
+    width: 90%;
+  }
+}
+
+@media (max-width: 600px) {
+  .sectionMain {
+    @include box(0px, '', 100%, 100%, none);
+    padding: 40px 24px;
+    animation: none;
+  }
+  
+  app-add-new-members {
+    @include box(30px 30px 0px 0px, '', fit-content, 100%, none);
+    padding: 32px 24px;
+  }
+
+  .popup-wrapper {
+    @include posAbsoluteTBLR(absolute, auto, 0px, auto, '');
+    width: 100%;
+    animation: slideUpFromBottom 0.8s ease-out forwards;
+    z-index: 9999;
+  }
+
+  .slide-down {
+    animation: slideDownToBottom 0.8s ease-out forwards;
+  }
+}
+
+@media (max-width: 400px) {
+  .sectionMain {
+    padding: 40px 16px;
+  }
+  app-add-new-members {
+    @include flexBox(column, top, left, '');
+    padding: 24px 16px;
+  }
+}
+

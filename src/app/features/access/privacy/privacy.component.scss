@@ -1,0 +1,41 @@
+@import "../../../../styles.scss";
+
+header {
+  @include flexBox("", left, center, "");
+  @include box("", "", 80px, 100%, none);
+  position: relative;
+  span {
+    @include fontStyle(46px, #444df2, 700);
+    @include posAbsoluteTBLR(absolute, '', '', 50%, '');
+    transform: translateX(-50%);
+  }
+}
+
+.content {
+  @include flexBox(column, "", "", 8);
+  @include box("", "", 400px, 100%, none);
+  padding-right: 8px;
+  overflow-y: scroll;
+}
+
+.backButton {
+  @include flexBox("", center, center, "");
+  @include box(50%, white, 40px, 40px, none);
+  cursor: pointer;
+  &:hover {
+    background-color: #eceefe;
+  }
+}
+
+.backButton:hover .leftArrow {
+  color: #444df2;
+}
+
+@media (max-width: 500px) {
+  header {
+    @include box("", "", 48px, 100%, none);
+    span {
+      @include fontStyle(32px, #444df2, 700);
+    }
+  }
+}

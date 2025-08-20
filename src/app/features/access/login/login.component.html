@@ -1,0 +1,58 @@
+<main>
+    <div class="loginText">
+        <span class="headline">Anmeldung</span>
+        <span class="loginBigText">Wir empfehlen dir, die E-Mail-Adresse zu nutzen, die du bei der Arbeit verwendest.</span>
+    </div>
+    <form #form="ngForm" novalidate class="inputfieldContainer">
+        <div class="inputFieldText">
+            <div class="inputfield">
+                <div class="material-symbols">mail</div>
+                <input type="email" name="email" required email [(ngModel)]="inputEmail" #fullEmailCtrl="ngModel" placeholder="beispielname@gmail.com">
+            </div>
+            @if(fullEmailCtrl.touched && fullEmailCtrl.errors?.['required']){
+                <span class="errorText">*E-Mail ist erforderlich.</span>
+            }
+            @if (fullEmailCtrl.dirty && fullEmailCtrl.errors?.['email']) {
+                <span class="errorText">*E-Mail ist ungültig.</span>
+            }
+        </div>
+        <div class="inputFieldText">
+            <div class="inputfield">
+                <div class="material-symbols">lock</div>
+                <input type="password" name="password" [(ngModel)]="inputPassword" #passwordCtrl="ngModel" (input)="passwordWrong = false" required minlength="8" placeholder="Passwort">
+            </div>
+            @if(passwordCtrl.touched && passwordCtrl.errors?.['required'] && !passwordWrong){
+                <span class="errorText">*Passwort ist erforderlich.</span>
+            }
+            @if (passwordCtrl.dirty && passwordCtrl.errors?.['minlength'] && !passwordCtrl.errors?.['required'] && !passwordWrong) {
+                <span class="errorText">*Passwort muss 8 Zeichen enthalten.</span>
+            }
+            @if (passwordCtrl.valid && passwordWrong) {
+                <span class="errorText">*E-Mail oder Passwort ist nicht korrekt.</span>
+            }
+        </div>
+        <div class="forgetPassword">
+            <a (click)="passwordForget()">Passwort vergessen?</a>
+        </div>
+    </form>
+    <div class="xLineContainer">
+        <div></div>
+        <span class="xLineContainerText">ODER</span>
+        <div></div>
+    </div>
+    <button (click)="googleLogIn()" class="googleButton">
+        <img src="assets/icons/Google.svg">
+        <span>Anmelden mit Google</span>
+    </button>
+    <div class="guestLogin">
+        <div>
+            <button (click)="logIn()" class="register" [ngClass]="{ disabled: form.invalid }">Anmelden</button>
+            <button (click)="guestLogIn()" class="guest">Gäste-Login</button>
+        </div>
+    </div>
+</main>
+<app-slide-in-card
+    [slideInSpan]="slideInText"
+    [class.animate]="isSliding"
+    (animationend)="onAnimationEnd($event)">
+</app-slide-in-card>

@@ -1,0 +1,290 @@
+@import '../../../../styles.scss';
+
+main{
+    @include posAbsoluteTBLR(absolute, 0, '', 0, '');
+    @include box('', rgba(0, 0, 0, 0.5), 100vh, 100vw, none);
+    z-index: 100;
+}
+
+section{
+    @include flexBox(column, "", center, 40);
+    @include box('', white, '', 500px, none);
+    position: absolute;
+    &.small {
+        @include flexBox("", "", center, 40);
+        @include box(30px 0px 30px 30px, '', 640px, '', none);
+        @include posAbsoluteTBLR('', 40px, '', '', 24px);
+        padding: 30px 40px;
+      }
+      &.big {
+        @include flexBox("", "", center, 45);
+        @include box(30px, '', 700px, '', none);
+        @include posAbsoluteTBLR('' , 50%, '', 50%, auto);
+        padding: 45px 40px;
+        transform: translate(-50%, -50%);
+      }
+}
+
+img{
+    @include box(50%, '', 200px, 200px, none);
+}
+
+.buttonImg{
+    @include box(50%, '', 200px, 200px, none);
+    cursor: pointer;
+    &:hover{
+        opacity: 0.8;
+    }
+}
+
+.avatarButtons{
+    @include flexBox('', center, center, 10);
+    @include box(50%, '', 48px, 48px, none);
+    cursor: pointer;
+    img{
+        @include box('', '', 200px, 200px, none);
+    }
+    &:hover{
+        opacity: 0.8;
+    }
+}
+
+.avatarsMain{
+    @include flexBox(column, center, center, 10);
+    position: relative;
+}
+
+.avatarChoice{
+    @include flexBox('', center, center, 10);
+    @include posAbsoluteTBLR(absolute, 210px, '', '', '');
+    @include box(50px, white, '', '', none);
+    padding: 8px 24px;
+    box-shadow: 
+    -3px -3px 6px rgba(255, 255, 255, 0.6), 
+    6px 6px 16px rgba(0, 0, 0, 0.2), 
+    0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+header{
+    @include flexBox("", space-between, center, "");
+    @include box('', '', 40px, 100%, none);
+}
+
+.closeProfil{
+    @include flexBox("", center, center, "");
+    @include box(50%, white, 40px, 40px, none);
+    cursor: pointer;
+    &:hover{
+        background-color: #ECEEFE;
+    }
+}
+
+.closeIcon{
+    @include box('', '', 24px, 24px, none);
+}
+
+.closeProfil:hover .closeIcon,
+.editIconShow:hover .editIcon
+{
+    color: #535AF1;
+}
+
+.editIconShow{
+    display: none;
+}
+
+.nameActive{
+    @include box('', '', 90px, 100%, none);
+}
+
+.nameEdit{
+    @include flexBox("", space-between, center, "");
+    @include box('', '', 45px, 100%, none);
+    span{
+        @include fontStyle(32px, black, 700);
+    }
+    a{
+        @include fontStyle(18px, #535AF1, 600);
+        text-decoration: none;
+        border-radius: 25px;
+        cursor: pointer;
+        padding: 6px 12px;
+        &:hover{
+            background-color: #ECEEFE
+        }
+    }
+}
+
+.status{
+    @include flexBox("", left, center, 15);
+    @include box('', '', 30px, 80px, none);
+    img{
+        @include box('', '', 16px, 16px, none);
+    }
+}
+
+.statusActive{
+    color:#92C83E;
+}
+
+.statusAbsent{
+    color: #686868;
+}
+
+.mailAdress{
+    @include flexBox(column, '', '', 10);
+    @include box('', '', 60px, 100%, none);
+    div{
+        @include flexBox("", left, center, 20);
+        @include box('', '', 30px, 200px, none);
+        img{
+            @include box('', '', 30px, 30px, none);
+        }
+    }
+    span{
+        @include fontStyle(18px, #1381FF, 400);
+        height: 20px;
+        margin-left: 50px;
+    }
+}
+
+.messageArea{
+    @include flexBox('', center, center, '');
+    @include box('', '', 50px, 100%, none);
+}
+
+.messageButton{
+    @include flexBox('', center, center, 10);
+    @include fontStyle(18px, black, 700);
+    @include box(50px, '', 100%, 160px, none);
+    padding: 12px 25px;
+    color: white;
+    cursor: pointer;
+    &:hover{
+        opacity: 0.8;
+    }
+    img{
+        @include box('', '', 24px, 24px, none);
+    }
+}
+
+.messageButtonBackgroundBlue{
+    background-color: #444DF2;
+}
+
+.messageButtonBackgroundPink{
+    background-color: rgb(237, 30, 121);
+}
+
+.editSaveButtons{
+    @include flexBox('', center, center, 10);
+}
+
+.editAccountText{
+    @include flexBox("", left, center, 20);
+    @include box('', '', 30px, 100%, none);
+    img{
+        @include box('', '', 30px, 30px, none);
+    }
+}
+
+.editInput{
+    @include flexBox(column, '', '', 15);
+    @include box('', '', 90px, 100%, none);
+    input{
+        @include fontStyle(18px, #686868, 500);
+        @include box(30px, '', 50px, 100%, 1px solid #ADB0D9);
+        padding: 15px 20px;   
+    }
+}
+
+.editButton{
+    @include flexBox('', center, center, '');
+    @include box(50px, '', 50px, 140px, none);
+    padding: 12px 25px;
+    cursor: pointer;
+}
+
+.stopButton{
+    @include fontStyle(18px, #444DF2, 700);
+    @include box('', white, '', '', 1px solid #797ef3);
+    &:hover{
+        background-color: #444DF2;
+        color: white;
+    }
+}
+
+.saveButton{
+    @include fontStyle(18px, white, 700);
+    @include box('', #444DF2, '', '', none);
+    &:hover{
+        opacity: 0.8;
+    }
+}
+
+@media(max-width: 600px){
+    .editIconShow{
+        @include flexBox("", center, center, "");
+        @include box(50%, white, 40px, 40px, none);
+        &:hover{
+            background-color: #ECEEFE;
+        }
+    }
+
+    .nameEdit{
+        a{
+            display: none;
+        }
+    }
+
+    section{
+        @include posAbsoluteTBLR('', '', 50%, auto, '');
+        width: 95%;
+        transform: translate(-50%, -50%);
+        &.small {
+            @include posAbsoluteTBLR('', 50%, '', 50%, auto);
+            border-radius: 30px;
+        }
+    }
+}
+
+@media(max-width: 450px){
+    section{
+        &.small, 
+        &.big
+         {
+            padding: 30px 24px;
+            @include box(0px, '', 100%, 100%, none);
+        }
+    }
+    img{
+        @include box('', '', 160px, 160px, none);
+    }
+}
+@media(max-width: 350px){
+    .editSaveButtons{
+        @include flexBox(column-reverse, center, center, 15);
+    }
+
+    .mailAdress{
+        span{
+            margin-left: 0px;
+        }
+    }
+
+    .nameEdit{
+        span{
+            @include fontStyle(28px, black, 700);
+        }
+    }
+}
+
+@media(min-height: 800px) and (width: 1000px){
+    section{
+        &.small {
+            @include posAbsoluteTBLR('', 104px, '', '', 24px);
+          }
+    }
+}
+
+

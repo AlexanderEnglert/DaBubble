@@ -1,0 +1,65 @@
+@import '../../../../../styles.scss';
+
+header{
+    width: 310px;
+    padding-top: 30px
+}
+
+section{
+    @include flexBox('', space-between, center, '');
+    height: 60px;
+}
+
+.logoText{
+    @include flexBox('', left, center, 15);
+    width: 250px;
+    img{
+        @include box('', '', 60px, 60px, none);
+    }
+}
+
+.squareImage{
+    @include box(50%, white, 40px, 40px, none);
+    cursor: pointer;    
+    position: relative;
+}
+
+.icon{
+    @include box('', '', 24px, 24px, none);
+    color: black;
+    transition: color 0.3s ease;
+}
+
+.squareImage:hover .icon{
+    color: blue;
+}
+
+@media(max-width: 1000px){
+    header{
+        display: none;
+    }
+    
+    .squareImageNewPosition{
+        @include flexBox('', center, center, '');
+        @include box(50%, #444DF2, 60px, 60px, none);
+        @include posAbsoluteTBLR(absolute, '', 64px, '', 40px);
+        &:hover{
+            opacity: 0.8;
+        }
+    }
+
+    .icon{
+        color: white;
+    }
+    
+    .squareImage:hover .icon{
+        color: none;
+    }
+}
+
+@media(max-width: 450px){
+    .squareImageNewPosition{
+        right: 8px;
+    }
+}
+  

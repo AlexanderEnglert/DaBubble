@@ -1,0 +1,29 @@
+@import "../../../../styles.scss";
+
+.slideInCard {
+  @include box(25px 25px 0 25px, #434be9, "", max-content, none);
+  @include flexBox("row", "center", "center", "");
+  @include fontStyle(24px, white, 700);
+  @include posAbsoluteTBLR(absolute, 50%, '', 50%, '');
+  padding: 16px 32px;
+  opacity: 0;
+  max-width: 280px;
+}
+
+:host(.animate) .slideInCard {
+  animation: slideIn 1.5s ease-out forwards, slideOut 1.5s ease-in 2s forwards;
+}
+
+:host {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+
+

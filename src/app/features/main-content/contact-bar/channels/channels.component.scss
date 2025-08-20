@@ -1,0 +1,137 @@
+@import "../../../../../styles.scss";
+
+main {
+  width: 300px;
+  margin: 0 auto;
+}
+
+header {
+  @include flexBox("", space-between, center, "");
+  @include box('', '', 46px, 100%, none);
+}
+
+.showChannels {
+  @include flexBox("", center, center, "");
+  @include box('', white, 30px, 30px, none);
+  cursor: pointer;
+}
+
+.showChannelsIcon {
+  font-size: 30px;
+}
+
+.channelHeadShow {
+  all: unset;
+  @include flexBox("", left, center, 15);
+  @include box('', '', 40px, 180px, none);
+  cursor: pointer;
+}
+
+.workSpaceText {
+  @include flexBox("", left, center, 10);
+}
+
+.workSpaceIcon,
+.addIcon,
+.hashtagIcon {
+  font-size: 24px;
+}
+
+.channelHeadShow:hover .workSpaceIcon,
+.channelHeadShow:hover .showChannelsIcon,
+.channelHeadShow:hover h2,
+.addButton:hover .addIcon,
+.addChannel:hover span,
+.everyChannel:hover span,
+.everyChannel:hover .hashtagIcon {
+  color: #535af1;
+  cursor: pointer;
+}
+
+.addButton {
+  @include flexBox("", center, center, "");
+  @include box(50%, white, 30px, 30px, none);
+  &:hover {
+    background-color: #eceefe;
+  }
+}
+
+section {
+  @include flexBox(column, center, left, 25);
+  width: 310px;
+}
+
+.addChannel {
+  @include flexBox("", center, center, 9);
+  @include box('', white, 32px, 220px, none);
+  margin-left: 32px;
+  cursor: pointer;
+  span {
+    @include fontStyle(18px, black, 400);
+  }
+}
+
+.deleteChannel{
+  @include flexBox("", center, center, '');
+  @include box(50%, white, 32px, 32px, none);
+  &:hover{
+    background-color: rgb(237, 30, 121) !important;
+    color: white;
+  }
+}
+
+.closeIcon{
+  font-size: 24px;
+}
+
+.everyChannel:hover .deleteChannel{
+  background-color: #eceefe;
+}
+
+.everyChannel {
+  @include flexBox("", space-between, center, '');
+  @include box(20px, white, 35px, 275px, none);
+  margin-left: 25px;;
+  padding: 0 20px;
+  cursor: pointer;
+  span {
+    @include fontStyle(18px, black, 400);
+  }
+  &:hover {
+    background-color: #eceefe;
+  }
+}
+
+.tagImage {
+  @include flexBox("", center, center, "");
+}
+.tagName{
+  @include flexBox("", left, center, 15);
+}
+
+.newChannels {
+  @include flexBox(column, "", "", 25);
+  margin-top: 25px;
+}
+
+.addIconChannel {
+  @include box(50%, '', 20px, 20px, 1px solid black);
+}
+
+.addChannel:hover .addIconChannel {
+  color: #535af1;
+  border-color: #535af1;
+}
+
+@media (max-width: 1000px) {
+  main {
+    margin: 0 0;
+    width: 100%;
+  }
+}
+
+@media(max-width: 450px){
+  .addButton{
+    margin-right: 12px;
+  }
+}

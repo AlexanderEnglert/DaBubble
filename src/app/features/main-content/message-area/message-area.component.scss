@@ -1,0 +1,319 @@
+@import "../../../../styles.scss";
+
+.loading-screen {
+  @include flexBox(column, center, center, 0);
+  @include box('', '', 100%, 100%, none);
+}
+
+section {
+  @include flexBox(column, initial, initial, 0);
+  @include box(30px, #ffffff, 100%, 100%, none);
+  overflow: hidden;
+  .chatbox-header {
+    @include box(30px 30px 0px 0px, '', 96px, 100%, none);
+    @include flexBox(row, initial, center, 0);
+    padding-block: 24px;
+    padding-inline: clamp(32px, calc(32px + 16 * (100vw - 1000px) / 920), 48px);
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.08);
+  }
+  .chatbox-messages {
+    @include flexBox(column, initial, flex-start, 20);
+    flex: 1 1 0;
+    min-height: 0;
+    padding-block: 20px;
+    overflow-y: auto;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .chatbox-textfield {
+    @include box(20px, '', '', calc(100% - 2 * clamp(32px, calc(32px + 16 * (100vw - 1000px) / 920), 48px)), 1px solid #adb0d9);
+    @include flexBox(column, initial, initial, 15);
+    position: relative;
+    flex-shrink: 0;
+    margin-block: 40px;
+    margin-inline: clamp(32px, calc(32px + 16 * (100vw - 1000px) / 920), 48px);
+    padding: 20px;
+    &:focus-within {
+      border-color: #444df2;
+    }
+  }
+}
+
+.private-header {
+  @include flexBox(row, initial, center, 16);
+  cursor: pointer;
+  height: 100%;
+}
+
+.channel-header {
+  @include flexBox(row, space-between, center, 0);
+  @include box('', '', 100%, 100%, none);
+  .channel-name {
+    @include flexBox(row, initial, center, 10);
+    cursor: pointer;
+  }
+  .channel-members {
+    @include flexBox(row, initial, center, 10);
+    cursor: pointer;
+    height: 100%;
+    div {
+      @include box('', '', 40px, 40px, none);
+      @include flexBox(row, center, center, 0);
+      padding-inline: 12px;
+      &:hover {
+        @include box(30px, #eceefe, '', '', none);
+      }
+      img {
+        @include box(50%, '', 40px, 40px, 2px solid #ffffff);
+        margin-right: -10px;
+      }
+      div {
+        padding: 0;
+        margin-left: 12px;
+        margin-bottom: 12px;
+        &:hover {
+          background-color: transparent;
+        }
+      }
+      h2 {
+        margin-left: 0px;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+.thread-header {
+  @include flexBox(row, space-between, center, 0);
+  @include box('', '', 100%, 100%, none);
+  div {
+    @include flexBox(row, initial, center, 10);
+    span {
+      @include flexBox(row, initial, center, 5);
+      @include fontStyle(14px, rgb(121, 126, 243), '');
+      text-decoration: none;
+      &:first-child {
+        font-size: 20px;
+      }
+    }
+  }
+}
+
+.new-header {
+  @include box('', '', 100%, 100%, none);
+  @include flexBox(column, initial, initial, 20);
+  padding: 24px 40px;
+  > input {
+    @include box(30px, '', '', 100%, 1px solid #adb0d9);
+    padding: 15px 20px;
+    font-family: "Nunito", sans-serif;
+    &:hover {
+      border: 1px solid #797ef3;
+    }
+    &:focus-visible {
+      outline: none;
+      border: 1px solid #535af1;
+    }
+  }
+}
+
+.new-suggestions {
+  @include flexBox(column, initial, initial, 10);
+  > div {
+    @include flexBox(row, initial, center, 10);
+    cursor: pointer;
+    padding: 8px 24px;
+    &:hover {
+      @include box(30px, #eceefe, '', '', '');
+      @include fontStyle('', #535AF1, 700);      
+    }
+    > span {
+      font-size: 20px;
+    }
+  }
+}
+
+.date-separator {
+  @include flexBox('', '', center, '');
+  width: 100%;
+  padding-inline: 36px;
+  span {
+    @include box('', #adb0d9, 1px, 100%, '');
+  }
+  p {
+    @include box(30px, '', '', '', 1px solid #adb0d9);
+    padding: 5px 15px;
+    white-space: nowrap;
+  }
+}
+
+.thread-separator {
+  @include flexBox('', '', '', 20);
+  width: 100%;
+  padding: 0 36px 18px 36px;
+  p {
+    @include fontStyle(18px, #adb0d9, '');
+    margin: 0;
+    width: fit-content;
+  }
+  span {
+    @include box('', #adb0d9, 1px, '', '');
+    flex: 1;
+    align-self: center;
+  }
+}
+
+.empty-private-chat {
+  @include box('', '', 100%, 100%, none);
+  padding-left: 46px;
+  @include flexBox(column, flex-end, initial, 24);
+  div {
+    @include flexBox(row, initial, flex-end, 16);
+    img {
+      @include box(50%, '', 100px, 100px, none);
+    }
+  }
+  p {
+    @include fontStyle(20px, #686868, '');
+    span {
+      cursor: pointer;
+      color: #535af1;
+    }
+  }
+}
+
+.empty-channel-chat {
+  @include box('', '', 100%, 100%, none);
+  padding-left: 46px;
+  @include flexBox(column, flex-end, initial, 8);
+  div {
+    @include flexBox(row, initial, center, 16);
+  }
+  p {
+    @include fontStyle(20px, #686868, '');
+    span {
+      color: #535af1;
+    }
+  }
+}
+
+app-message {
+  width: 100%;
+}
+
+.thread-margin {
+  width: calc(100% - 40px);
+  margin: 40px 20px;
+}
+
+.rotating-icon {
+  animation: slowRotate 1.5s linear infinite;
+}
+
+@keyframes slowRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.renew-icon {
+  @include box('', '', 80px, 80px, none);
+  @include fontStyle(80px, #444DF2, '');
+}
+
+.tag-icon {
+  @include box('', '', 32px, 32px, none);
+  font-size: 32px;
+}
+
+main {
+  @include box('', rgba(0, 0, 0, 0.4), 100vh, 100%, none);
+  @include posAbsoluteTBLR(absolute, 0px, '', 0px, '');
+  z-index: 90;
+}
+
+.slide-up {
+  animation: slideUpFromBottom 0.8s ease-out forwards;
+}
+
+.slide-down {
+  animation: slideDownToBottom 0.8s ease-out forwards;
+}
+
+.memberAddMessage {
+  @include box('', rgba(0, 0, 0, 0.5), 100%, 100%, none);
+  @include posAbsoluteTBLR(absolute, 0px, '', 0px, '');
+  z-index: 90;
+}
+
+app-add-new-members {
+  @include flexBox(column, "", "", '');
+  @include posAbsoluteTBLR(absolute, 192px, '', '', 20px);
+  @include box(30px 0px 30px 30px, white, 290px, 500px, none);
+  z-index: 100;
+  padding: 24px 40px;
+}
+
+.nameUserStatus{
+  width: min-content;
+}
+
+.openAddMemberPopUpButton {
+  @include flexBox("", center, center, "");
+  @include box(50px, #eceefe, 40px, 40px, none);
+  &.addButtonAfter {
+    display: none;
+    @media (max-width: 600px) {
+      @include flexBox(column, center, center, "");
+    }
+  }
+  &:hover span {
+    color: #535AF1;
+  }
+}
+
+@media (max-width: 1000px) {
+  section {
+    border-radius: 0px;
+    .chatbox-header {
+      height: clamp(60px, calc(60px + 36 * (100vw - 450px) / 550), 96px);
+      padding-block: clamp(10px, calc(10px + 14 * (100vw - 450px) / 550), 24px);
+      padding-inline: clamp( 16px, calc(16px + 16 * (100vw - 450px) / 550), 32px);
+    }
+
+    .chatbox-textfield {
+      position: relative;
+      flex-shrink: 0;
+      width: calc(100% - 2 * clamp(16px, calc(16px + 16 * (100vw - 450px) / 550), 32px));
+      margin-block: clamp(16px, calc(16px + 24 * (100vw - 450px) / 550), 40px);
+      margin-inline: clamp(16px, calc(16px + 16 * (100vw - 450px) / 550), 32px);
+      padding: clamp(12px, calc(12px + 8 * (100vw - 450px) / 550), 20px);
+    }
+  }
+
+  .date-separator {
+    padding-inline: clamp(16px, calc(16px + 20 * (100vw - 450px) / 550), 36px);
+  }
+}
+
+@media (max-width: 600px) {
+  .openAddMemberPopUpButton.addButtonBefore {
+    @media (max-width: 600px) {
+      display: none;  
+    }
+  }
+
+  .channel-header {
+    .channel-members {
+      div {
+        display: none;
+      }
+    }
+  }
+}
